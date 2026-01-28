@@ -3,18 +3,17 @@ pyvoro3
 
 3D Voronoi tessellations: a python entry point for the [voro++ library](http://math.lbl.gov/voro++/)
 
-**Modernized fork with Python 3.12+ support**
+**Modernized fork with Python 3.11+ support**
 
-This is a modernized fork of [pyvoro](https://github.com/joe-jordan/pyvoro) with support for Python 3.12 and later versions. The original project has not been updated since 2015, and this fork provides:
+This is a modernized fork of [pyvoro](https://github.com/joe-jordan/pyvoro) with support for Python 3.11 and later versions. The original project has not been updated since 2015, and this fork provides:
 
-- **Python 3.12+ support** - Works with the latest Python versions
-- **Modern build system** - Uses Poetry for dependency management
-- **Updated Cython** - Compatible with modern Cython versions
+- **Python 3.11+ support** - Works with Python 3.11, 3.12, 3.13, and later versions
+- **Modern build system** - Uses setuptools with pyproject.toml
+- **Updated Cython** - Compatible with modern Cython versions (3.0.0+)
 - **Improved code quality** - Fixed deprecated patterns and modernized the codebase
+- **On-the-fly compilation** - Automatically generates optimized code for your Python version
 
 **Original Features:**
-
-*Released on PyPI* - Install with `pip install pyvoro3`. Note that the package name on PyPI is `pyvoro3`, but you import it as `pyvoro` (same as the original package).
 
 *support for numpy arrays* - thanks to a contribution from @christopherpoole, you can now pass in
 a 2D (Nx3 or Nx2) numpy array.
@@ -31,35 +30,25 @@ point, so points can (and will) be outside the bounding box.
 Installation
 ------------
 
-Recommended - installation via `pip`:
+Install directly from GitHub using pip:
 
-    pip install pyvoro3
+    pip install git+https://github.com/joe-jordan/pyvoro.git
 
-Note: The package is named `pyvoro3` on PyPI to avoid conflicts, but you import it as `pyvoro` (same as the original package).
+To install from a specific branch or tag:
 
-Installation from source:
+    pip install git+https://github.com/joe-jordan/pyvoro.git@branch-name
 
-    pip install -e .
+Or clone the repository and install:
 
-Or using Poetry:
-
-    poetry install
+    git clone https://github.com/joe-jordan/pyvoro.git
+    cd pyvoro
+    pip install .
 
 **Requirements:**
-- Python 3.12 or later
-- Cython 3.0.0 or later (for building from source)
+- Python 3.11 or later
+- Cython 3.0.0 or later (automatically installed as a build dependency)
 
-**Regenerating voroplusplus.cpp:**
-
-If you need to regenerate `voroplusplus.cpp` from `voroplusplus.pyx` (e.g., after updating Cython), run:
-
-    python apply_python313_patches.py
-
-Or use the Makefile:
-
-    make -f Makefile.regenerate regenerate
-
-This will automatically apply Python 3.13+ compatibility patches after regeneration.
+**Note:** The package compiles Cython code on-the-fly during installation, generating optimized code for your specific Python version. This ensures compatibility across Python 3.11, 3.12, 3.13, and later versions.
 
 You can then use the code with:
 
