@@ -49,6 +49,18 @@ Or using Poetry:
 - Python 3.12 or later
 - Cython 3.0.0 or later (for building from source)
 
+**Regenerating voroplusplus.cpp:**
+
+If you need to regenerate `voroplusplus.cpp` from `voroplusplus.pyx` (e.g., after updating Cython), run:
+
+    python apply_python313_patches.py
+
+Or use the Makefile:
+
+    make -f Makefile.regenerate regenerate
+
+This will automatically apply Python 3.13+ compatibility patches after regeneration.
+
 You can then use the code with:
 
     import pyvoro

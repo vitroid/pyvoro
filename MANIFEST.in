@@ -2,4 +2,5 @@ include LICENSE.txt
 include original-README
 include README.md
 recursive-include src *.cc *.hh
-recursive-include pyvoro *.py *.cpp *.h
+recursive-include pyvoro *.py *.pyx *.h
+exclude pyvoro/*.cpp
