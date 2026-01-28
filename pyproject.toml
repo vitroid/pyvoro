@@ -1,0 +1,39 @@
+[project]
+name = "pyvoro3"
+version = "3.0.0"
+description = "2D and 3D Voronoi tessellations: a python entry point for the voro++ library. Modernized fork with Python 3.12+ support."
+readme = "README.md"
+authors = [
+    {name = "Joe Jordan", email = "joe.jordan@imperial.ac.uk"}
+]
+license = {text = "BSD"}
+keywords = ["geometry", "mathematics", "Voronoi"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.12"
+
+[project.urls]
+homepage = "https://github.com/joe-jordan/pyvoro"
+repository = "https://github.com/joe-jordan/pyvoro"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=45", "wheel", "Cython>=3.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pyvoro"]
+
+[tool.setuptools.package-dir]
+pyvoro = "pyvoro"

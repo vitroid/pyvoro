@@ -1,4 +1,4 @@
-# distutils: language = c++
+# cython: language_level=3, language=c++
 #
 # voroplusplus.pyx : pyvoro cython interface to voro++
 #
@@ -11,8 +11,6 @@
 # Copyright (c) Joe Jordan 2012
 # contact: <joe.jordan@imperial.ac.uk> or <tehwalrus@h2j9k.org>
 #
-
-from __future__ import division
 
 from libcpp.vector cimport vector
 from cython.operator cimport dereference as deref

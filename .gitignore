@@ -2,3 +2,6 @@ build/
 *.pyc
 *.so
 *~
+.DS_Store*
+*.egg-info
+dist/

@@ -1,12 +1,20 @@
-pyvoro
-======
+pyvoro3
+=======
 
 3D Voronoi tessellations: a python entry point for the [voro++ library](http://math.lbl.gov/voro++/)
 
-**Recently Added Features:**
+**Modernized fork with Python 3.12+ support**
 
-*Released on PyPI* - thanks to a contribution from @ansobolev, you can now install the project with
-`pip` - just type `pip install pyvoro`, with sudo if that's your thing.
+This is a modernized fork of [pyvoro](https://github.com/joe-jordan/pyvoro) with support for Python 3.12 and later versions. The original project has not been updated since 2015, and this fork provides:
+
+- **Python 3.12+ support** - Works with the latest Python versions
+- **Modern build system** - Uses Poetry for dependency management
+- **Updated Cython** - Compatible with modern Cython versions
+- **Improved code quality** - Fixed deprecated patterns and modernized the codebase
+
+**Original Features:**
+
+*Released on PyPI* - Install with `pip install pyvoro3`. Note that the package name on PyPI is `pyvoro3`, but you import it as `pyvoro` (same as the original package).
 
 *support for numpy arrays* - thanks to a contribution from @christopherpoole, you can now pass in
 a 2D (Nx3 or Nx2) numpy array.
@@ -25,28 +33,21 @@ Installation
 
 Recommended - installation via `pip`:
 
-    pip install pyvoro
+    pip install pyvoro3
 
-Installation from source is the same as for any other python module. Issuing 
-  
-    python setup.py install
-    
-will install pyvoro system-wide, while 
+Note: The package is named `pyvoro3` on PyPI to avoid conflicts, but you import it as `pyvoro` (same as the original package).
 
-    python setup.py install --user
-
-will install it only for the current user. Any 
-[other](https://pythonhosted.org/an_example_pypi_project/setuptools.html#using-setup-py)  `setup.py` keywords 
-can also be used, including 
- 
-    python setup.py develop
-    
-to install the package in 'development' mode. Alternatively, if you want all the dependencies pulled in automatically,  
-you can still use `pip`:
+Installation from source:
 
     pip install -e .
 
-`-e` option makes pip install package from source in development mode. 
+Or using Poetry:
+
+    poetry install
+
+**Requirements:**
+- Python 3.12 or later
+- Cython 3.0.0 or later (for building from source)
 
 You can then use the code with:
 

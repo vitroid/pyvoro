@@ -1,48 +1,32 @@
-# 
-# setup.py : pyvoro python interface to voro++
-# 
-# this extension to voro++ is released under the original modified BSD license
-# and constitutes an Extension to the original project.
-#
-# Copyright (c) Joe Jordan 2012
-# contact: <joe.jordan@imperial.ac.uk> or <tehwalrus@h2j9k.org>
-#
+# Minimal setup.py for Cython extensions
+# Poetry is used for dependency management, but setuptools is needed for Cython builds
 
-import setuptools
 from setuptools import setup, Extension
 
-# fall back to provided cpp file if Cython is not found
+# Try to use Cython to build from .pyx file, fall back to .cpp if not available
+try:
+    from Cython.Build import cythonize
+    USE_CYTHON = True
+    source_ext = ".pyx"
+except ImportError:
+    USE_CYTHON = False
+    source_ext = ".cpp"
+
 extensions = [
-    Extension("pyvoro.voroplusplus",
-              sources=["pyvoro/voroplusplus.cpp",
-                       "pyvoro/vpp.cpp",
-                       "src/voro++.cc"],
-              include_dirs=["src"],
-              language="c++",
-              )
+    Extension(
+        "pyvoro.voroplusplus",
+        sources=[
+            f"pyvoro/voroplusplus{source_ext}",
+            "pyvoro/vpp.cpp",
+            "src/voro++.cc",
+        ],
+        include_dirs=["src"],
+        language="c++",
+    )
 ]
 
-setup(
-    name="pyvoro",
-    version="1.3.3",
-    description="2D and 3D Voronoi tessellations: a python entry point for the voro++ library.",
-    author="Joe Jordan",
-    author_email="joe.jordan@imperial.ac.uk",
-    url="https://github.com/joe-jordan/pyvoro",
-    download_url="https://github.com/joe-jordan/pyvoro/tarball/v1.3.3",
-    packages=["pyvoro",],
-    package_dir={"pyvoro": "pyvoro"},
-    ext_modules=extensions,
-    keywords=["geometry", "mathematics", "Voronoi"],
-    classifiers=[
-        "Development Status :: 5 - Production/Stable",
-        "Topic :: Scientific/Engineering :: Mathematics",
-        "Topic :: Scientific/Engineering :: Physics",
-        "Intended Audience :: Science/Research",
-        "Operating System :: POSIX :: Linux",
-        "Programming Language :: Python :: 2",
-        "Programming Language :: Python :: 3",
-        "License :: OSI Approved :: BSD License",
-    ],
-    test_suite="test",
-)
+if USE_CYTHON:
+    extensions = cythonize(extensions, compiler_directives={'language_level': "3"})
+
+# Minimal setup - metadata is in pyproject.toml
+setup(ext_modules=extensions)

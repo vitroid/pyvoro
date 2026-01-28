@@ -1,6 +1,6 @@
 from . import voroplusplus
 
-def compute_voronoi(points, limits, dispersion, radii=[], periodic=[False]*3):
+def compute_voronoi(points, limits, dispersion, radii=None, periodic=None):
   """
 Input arg formats:
   points = list of 3-vectors (lists or compatible class instances) of doubles,
@@ -34,9 +34,13 @@ Output format is a list of cells as follows:
   outputs. It must have a constructor which accepts a list of 3 python floats
   (python's list type does satisfy this requirement.)
   """
+  if radii is None:
+    radii = []
+  if periodic is None:
+    periodic = [False] * 3
   return voroplusplus.compute_voronoi(points, limits, dispersion, radii, periodic)
 
-def compute_2d_voronoi(points, limits, dispersion, radii=[], periodic=[False]*2, z_height=0.5):
+def compute_2d_voronoi(points, limits, dispersion, radii=None, periodic=None, z_height=0.5):
   """Input arg formats:
   points = list of 2-vectors (lists or compatible class instances) of doubles,
     being the coordinates of the points to Voronoi-tessellate.
@@ -66,6 +70,10 @@ Output format is a list of cells as follows:
     },
     ... 
   ]"""
+  if radii is None:
+    radii = []
+  if periodic is None:
+    periodic = [False] * 2
   vector_class = voroplusplus.get_constructor(points[0])
   points = [list(p) for p in points]
   points3d = [p[:] +[0.] for p in points]
